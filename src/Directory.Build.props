@@ -12,7 +12,9 @@
     <DebugType>embedded</DebugType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <DotNetVersion>11</DotNetVersion>
-    <MinVerTagPrefix>v$(DotNetVersion).</MinVerTagPrefix>
+    <!-- Release tags are v{DotNetVersion}.{minor}.{patch}, e.g. v11.0.1 -> package 11.0.1 -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>$(DotNetVersion).0</MinVerMinimumMajorMinor>
     <MinVerSkip Condition="'$(Configuration)' != 'Release'">true</MinVerSkip>
   </PropertyGroup>
   
